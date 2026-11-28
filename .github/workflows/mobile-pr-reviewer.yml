@@ -21,7 +21,6 @@ jobs:
           persist-credentials: false
       - uses: saeedbashir/mobile-pr-reviewer@v0.1.0
         with:
-          # Off by default until each rule has real-world evidence (plan section 2).
           # This demo runs on the owner's Claude subscription; teams use an API key (the default).
           auth_mode: subscription
           rules: SW-RETAIN-CYCLE,IAP-TXN-LIFECYCLE,RN-EFFECT-CLEANUP,RN-ASYNC-RACE
