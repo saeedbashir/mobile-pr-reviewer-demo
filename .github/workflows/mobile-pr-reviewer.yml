@@ -1,0 +1,27 @@
+# .github/workflows/mobile-pr-reviewer.yml in the repository to review.
+name: mobile-pr-reviewer
+on:
+  pull_request:
+    types: [opened, synchronize, reopened, ready_for_review]
+permissions:
+  contents: read
+  pull-requests: write
+  checks: write
+concurrency:
+  group: mobile-pr-reviewer-${{ github.event.pull_request.number }}
+  cancel-in-progress: true
+jobs:
+  review:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - uses: saeedbashir/mobile-pr-reviewer@v0.1.0
+        with:
+          # Off by default until each rule has real-world evidence (plan section 2).
+          rules: SW-RETAIN-CYCLE,IAP-TXN-LIFECYCLE,RN-EFFECT-CLEANUP,RN-ASYNC-RACE
+        env:
+          ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
