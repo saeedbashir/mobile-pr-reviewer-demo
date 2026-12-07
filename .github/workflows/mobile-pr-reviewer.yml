@@ -19,7 +19,7 @@ jobs:
         with:
           fetch-depth: 0
           persist-credentials: false
-      - uses: saeedbashir/mobile-pr-reviewer@1ab72fff17fff4c6d8e2890cac5bfc307be2ac0a # v0.2.0 candidate
+      - uses: saeedbashir/mobile-pr-reviewer@915f1fd551f366689a8f1c20259abdfec6304e15 # v0.2.0 candidate 2
         with:
           # This demo runs on the owner's Claude subscription; teams use an API key (the default).
           auth_mode: subscription
